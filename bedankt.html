@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e0c">
+  <meta name="robots" content="noindex">
+  <title>Bestelling | Brasco</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .status-page{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .status-card{background:#211a15;border:1px solid #65432e;border-radius:16px;padding:32px;max-width:460px;width:100%;text-align:center}
+    .status-card img{height:56px;margin-bottom:12px}
+    .status-card h1{font-size:28px;margin:8px 0}
+    .status-card .big{font-size:40px;color:var(--orange);font-weight:800;margin:8px 0}
+    .status-card p{color:var(--muted)}
+  </style>
+  <script defer src="config.js"></script>
+</head>
+<body>
+  <main class="status-page">
+    <div class="status-card">
+      <a href="index.html"><img src="brasco-logo.webp" alt="BRASCO Peri Peri BBQ"></a>
+      <h1 id="title">Bestelling controleren…</h1>
+      <div class="big" id="number"></div>
+      <p id="message">Een moment, we halen de status van je betaling op.</p>
+      <a class="primary" href="index.html#menu" id="back" hidden>Terug naar het menu</a>
+    </div>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const CONFIG = window.BRASCO_CONFIG || {};
+      const API = (CONFIG.supabaseUrl || '').replace(/\/$/, '');
+      const id = new URLSearchParams(location.search).get('order') || '';
+      const $ = id => document.getElementById(id);
+      const euro = c => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(c / 100);
+      const show = (title, message, done) => {
+        $('title').textContent = title;
+        $('message').textContent = message;
+        if (done) $('back').hidden = false;
+      };
+      let tries = 0;
+
+      async function check() {
+        try {
+          const res = await fetch(API + '/functions/v1/order-status?order=' + encodeURIComponent(id), {
+            headers: { apikey: CONFIG.supabaseAnonKey || '' },
+          });
+          const o = await res.json();
+          if (!res.ok) throw new Error(o.error || 'Onbekende bestelling.');
+          $('number').textContent = '#' + o.orderNumber;
+          const when = o.pickupTime === 'asap' ? 'zo snel mogelijk' : 'om ' + o.pickupTime;
+          if (['paid', 'preparing', 'ready', 'completed'].includes(o.status)) {
+            try { localStorage.removeItem('brasco-cart-v2'); } catch {}
+            const msg = o.status === 'ready'
+              ? 'Je bestelling ligt klaar. Tot zo bij Brasco Kraaiennest!'
+              : 'We hebben ' + euro(o.totalCents) + ' ontvangen. Je kunt je bestelling ' + when + ' ophalen bij Brasco Kraaiennest. Noem je bestelnummer bij de balie.';
+            show('Bedankt voor je bestelling!', msg, true);
+          } else if (o.status === 'pending_payment' && tries++ < 20) {
+            show('Betaling wordt verwerkt…', 'Dit duurt meestal een paar seconden.');
+            setTimeout(check, 3000);
+          } else if (o.status === 'pending_payment') {
+            show('Betaling nog niet bevestigd', 'We hebben nog geen bevestiging van je betaling. Bel ons even als je wel hebt betaald.', true);
+          } else {
+            show('Betaling niet gelukt', 'Je bestelling is niet geplaatst en er is niets afgeschreven. Je winkelmandje staat nog klaar.', true);
+          }
+        } catch (err) {
+          show('Er ging iets mis', err instanceof TypeError ? 'Geen verbinding. Ververs de pagina om het opnieuw te proberen.' : err.message, true);
+        }
+      }
+      check();
+    });
+  </script>
+</body>
+</html>

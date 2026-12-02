@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Beheer | Brasco</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding:0 0 60px}
+    .admin{max-width:1100px;margin:0 auto;padding:24px}
+    .admin header{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 20px;background:none;border:0}
+    .admin header img{height:44px}
+    .tabs{display:flex;gap:8px;margin-bottom:20px}
+    .tabs button{background:#211a15;color:#fff;border:1px solid #514138;border-radius:8px;padding:8px 16px;cursor:pointer}
+    .tabs button.active{background:var(--orange);color:#100e0c;border-color:var(--orange)}
+    .card{background:#211a15;border:1px solid #3b2f27;border-radius:12px;padding:18px;margin-bottom:14px}
+    .order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .order-head h3{margin:0}
+    .muted{color:var(--muted);font-size:14px}
+    .order ul{margin:10px 0;padding-left:18px}
+    .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:#3b2f27}
+    .badge.paid{background:#ff681e;color:#100e0c}.badge.preparing{background:#f2b01e;color:#100e0c}.badge.ready{background:#3fa544;color:#100e0c}
+    .badge.failed,.badge.cancelled{background:#5a1f1f}
+    .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .row-actions button,.small-btn{background:#151210;color:#fff;border:1px solid #514138;border-radius:8px;padding:6px 12px;cursor:pointer}
+    .row-actions button:hover,.small-btn:hover{border-color:var(--orange)}
+    .filters{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+    input,select,textarea{font:inherit;color:#fff;background:#151210;border:1px solid #514138;border-radius:8px;padding:8px 10px}
+    .login{max-width:360px;margin:80px auto;display:grid;gap:12px}
+    .menu-table{width:100%;border-collapse:collapse}
+    .menu-table td,.menu-table th{padding:6px;border-bottom:1px solid #3b2f27;text-align:left;vertical-align:top}
+    .menu-table input[type=text],.menu-table textarea{width:100%}
+    .menu-table input[type=number]{width:90px}
+    .error{color:#ff8a7a}
+    @media(max-width:800px){.menu-table thead{display:none}.menu-table tr{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid #3b2f27}.menu-table td{border:0;padding:0}}
+  </style>
+  <script type="module" src="config.js"></script>
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <div class="admin">
+    <header>
+      <a href="index.html"><img src="brasco-logo.webp" alt="BRASCO"></a>
+      <div id="who" class="muted"></div>
+    </header>
+
+    <form class="login card" id="loginForm" hidden>
+      <h2>Inloggen</h2>
+      <input name="email" type="email" placeholder="E-mail" required autocomplete="username">
+      <input name="password" type="password" placeholder="Wachtwoord" required autocomplete="current-password">
+      <button class="primary" type="submit">Inloggen</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+
+    <section id="app" hidden>
+      <div class="tabs">
+        <button data-tab="orders" class="active">Bestellingen</button>
+        <button data-tab="menu">Menu</button>
+      </div>
+
+      <div id="ordersTab">
+        <div class="filters">
+          <label class="muted">Toon
+            <select id="orderFilter">
+              <option value="open">Open bestellingen</option>
+              <option value="today">Alles van vandaag</option>
+              <option value="all">Laatste 200</option>
+            </select>
+          </label>
+          <label class="muted"><input type="checkbox" id="soundOn" checked> Geluid bij nieuwe bestelling</label>
+        </div>
+        <div id="orders"></div>
+      </div>
+
+      <div id="menuTab" hidden>
+        <p class="muted">Pas prijzen en gerechten aan en klik op Opslaan. Uitgevinkt bij "Te koop" = niet zichtbaar op de site. Smaak = klant kiest een peri peri smaak.</p>
+        <table class="menu-table">
+          <thead><tr><th>Naam</th><th>Categorie</th><th>Prijs (€)</th><th>Omschrijving</th><th>Afbeelding</th><th>Smaak</th><th>Te koop</th><th>Volgorde</th><th></th></tr></thead>
+          <tbody id="menuRows"></tbody>
+        </table>
+        <p><button class="small-btn" id="addItem">+ Gerecht toevoegen</button></p>
+        <p class="error" id="menuError" role="alert"></p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

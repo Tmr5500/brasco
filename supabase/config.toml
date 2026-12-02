@@ -1,0 +1,12 @@
+project_id = "brasco"
+
+# Deze functies worden door de website (zonder login) en door Mollie aangeroepen.
+# Ze doen hun eigen controles, dus geen Supabase-JWT nodig.
+[functions.create-order]
+verify_jwt = false
+
+[functions.mollie-webhook]
+verify_jwt = false
+
+[functions.order-status]
+verify_jwt = false
