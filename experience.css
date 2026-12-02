@@ -149,3 +149,14 @@
 @media(prefers-reduced-motion:no-preference){.arrived{animation:soft-arrival .55s cubic-bezier(.2,.8,.2,1) both}.discover-card:nth-child(2).arrived,.pickup .steps>div:nth-child(2).arrived{animation-delay:.06s}.discover-card:nth-child(3).arrived,.pickup .steps>div:nth-child(3).arrived{animation-delay:.12s}@keyframes soft-arrival{from{transform:translateY(12px);opacity:.75}to{transform:translateY(0);opacity:1}}}
 @media(max-width:700px){.discover{padding-top:32px}.discover-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;gap:10px}.discover-card{flex:0 0 min(78vw,280px);scroll-snap-align:start;min-height:157px;padding:18px}.discover-card svg{width:82px}.discover-number{left:18px;top:16px}.discover-heading{align-items:center}.discover-heading h2{font-size:28px}.hero-meta{gap:9px 12px}.shop-status{font-size:11px;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.hero-embers i{display:none}.shop-status i,.arrived{animation:none!important}}
+
+/* Prominent opening status — readable immediately, without competing with the headline. */
+.storefront .hero-meta{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}
+.storefront .hero-meta .shop-status{display:grid;grid-template-columns:12px auto;column-gap:11px;row-gap:3px;padding:12px 18px;border-radius:14px;min-width:204px;background:linear-gradient(145deg,#2c251eeb,#15120ff5);border:1px solid var(--status);box-shadow:0 6px 24px #0005,inset 0 1px 0 #ffffff12}
+.storefront .hero-meta .shop-status i{width:11px;height:11px;align-self:center}
+.storefront .hero-meta [data-status-text]{font-size:17px;font-weight:700;color:var(--status);line-height:1.2}
+.storefront .hero-meta [data-status-detail]{grid-column:2;font-size:12px;color:#f5e8dc}
+.storefront .hero-meta .status-hours{grid-column:2;font-size:11px;color:#d1beb0;font-weight:500;letter-spacing:.015em}
+.storefront .location-status{padding:10px 15px;border-color:var(--status);font-size:14px}
+.storefront .location-status [data-status-text]{color:var(--status)}
+@media(max-width:520px){.storefront .hero-meta{gap:9px;margin-bottom:13px}.storefront .hero-meta .shop-status{min-width:0;padding:9px 13px;column-gap:8px}.storefront .hero-meta [data-status-text]{font-size:15px}.storefront .hero-meta .status-hours{font-size:10px}}

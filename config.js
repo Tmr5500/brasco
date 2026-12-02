@@ -6,7 +6,7 @@ window.BRASCO_CONFIG = {
   supabaseAnonKey: "",  // de anon / publishable key
   // Vul per dag één of meer tijdvakken in (Amsterdamse tijd), of [] voor gesloten.
   // null betekent: nog niet bevestigd. Voorbeeld van formaat: [["12:00","21:00"]].
-  openingHours: { mon:null, tue:null, wed:null, thu:null, fri:null, sat:null, sun:null },
+  openingHours: {"mon":[["12:00","20:00"]],"tue":[["12:00","20:00"]],"wed":[["12:00","20:00"]],"thu":[["12:00","20:00"]],"fri":[["12:00","20:00"]],"sat":[["12:00","20:00"]],"sun":[["12:00","20:00"]]},
   // Afwijkende dagen: "2026-12-25": [] voor gesloten, of eigen tijdvakken.
   specialHours: {},
 };
