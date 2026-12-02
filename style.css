@@ -170,6 +170,12 @@ header .navlinks a{font-size:15px}
 .eyebrow,.hero-kicker{font-weight:500}
 @media(max-width:520px){header .navlinks a{font-size:13px}.hero .actions .primary{font-size:15px}.hero .intro{font-size:14px}}
 
-/* Signature double underline beneath the hero headline */
-.hero h1 em{position:relative;display:inline-block;padding-bottom:18px}
-.hero h1 em::after{content:"";position:absolute;left:.08em;bottom:0;width:78%;height:9px;background:linear-gradient(90deg,#ff6a20,#ff8b46) 0 0/100% 2px no-repeat,linear-gradient(90deg,#ffffff88,#ffffff14) 0 7px/52% 2px no-repeat;opacity:.95;pointer-events:none}
+
+/* Hand-drawn grill signature — lively lettering and curved strokes */
+.hero h1{font-weight:600;letter-spacing:-.045em;line-height:1.04;margin-bottom:25px}
+.hero-first-line{position:relative;display:inline-block;transform:rotate(-1.6deg);transform-origin:left center}
+.hero-sparks{position:absolute;width:.46em;height:.5em;right:-.53em;top:-.03em;color:var(--orange);transform:rotate(8deg);pointer-events:none}
+.hero-sparks svg{display:block;width:100%;height:100%}
+.hero h1 em{position:relative;display:inline-block;font-weight:600;font-style:italic;transform:rotate(-3deg) skewX(-4deg);transform-origin:left center;padding:0 0 .30em .025em;letter-spacing:-.04em}
+.hero-swoosh{position:absolute;left:1%;bottom:-.035em;width:103%;height:.31em;overflow:visible;color:var(--orange);pointer-events:none}
+@media(max-width:520px){.hero h1{margin-bottom:20px}.hero-sparks{width:.42em;right:-.47em}.hero-swoosh{width:98%}}
