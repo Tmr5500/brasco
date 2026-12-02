@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-export const FLAVOURS = ["Lemon & Herb", "Mild", "Hot", "Xtra Hot", "Jerk"];
+export const FLAVOURS = ["Lemon & Herb", "Mild", "Hot", "Xtra Hot"];
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": Deno.env.get("ALLOWED_ORIGIN") ?? "*",

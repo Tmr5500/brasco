@@ -4,7 +4,7 @@ const API = (CONFIG.supabaseUrl || '').replace(/\/$/, '');
 const CART_KEY = 'brasco-cart-v2';
 
 const categories = ['Alle gerechten', 'Peri Peri', 'BBQ', 'Loaded Potatoes', 'Meal Deals', 'Sides & Drinks'];
-const flavours = ['Lemon & Herb', 'Mild', 'Hot', 'Xtra Hot', 'Jerk'];
+const flavours = ['Lemon & Herb', 'Mild', 'Hot', 'Xtra Hot'];
 
 // Demo-menu, alleen gebruikt zolang Supabase niet is ingesteld (zie config.js).
 const demoMenu = [
@@ -66,7 +66,7 @@ function drawMenu() {
 
 function drawCart() {
   if (!menu.length) return;
-  cart = cart.filter(x => findItem(x.id)); // producten die niet meer op het menu staan verwijderen
+  cart = cart.filter(x => { const item = findItem(x.id); return item && (!item.has_flavours || flavours.includes(x.flavour)); }); // verwijder vervallen producten en smaken
   const count = cart.reduce((a, x) => a + x.qty, 0);
   const total = cart.reduce((a, x) => a + findItem(x.id).price_cents * x.qty, 0);
   el('count').textContent = count;
