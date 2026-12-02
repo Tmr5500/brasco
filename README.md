@@ -6,7 +6,7 @@ Website met online afhaalbestellingen voor Brasco Kraaiennest.
 - **Betalen**: via [Mollie](https://www.mollie.com) (iDEAL, kaart, enz.).
 - **Bedankpagina** (`bedankt.html`): toont het bestelnummer en of de betaling gelukt is.
 - **Beheer** (`admin.html`): bestellingen live binnen zien (met geluid), status bijwerken, menu en prijzen aanpassen.
-- **Backend**: [Supabase](https://supabase.com) — database (`supabase/migrations`), voorbeeldmenu (`supabase/seed.sql`) en drie edge functions (`supabase/functions`):
+- **Backend**: [Supabase](https://supabase.com) — database (`supabase/migrations`), winkelmenu (`supabase/seed.sql`) en drie edge functions (`supabase/functions`):
   - `create-order` – controleert de bestelling, rekent de prijzen uit de database en start de Mollie-betaling
   - `mollie-webhook` – Mollie meldt hier of er betaald is
   - `order-status` – status voor de bedankpagina
@@ -19,7 +19,7 @@ Je hebt nodig: een Supabase-account (gratis), een Mollie-account en de [Supabase
 
 1. **Project maken** – maak op supabase.com een nieuw project aan.
 2. **Database klaarzetten** – open in Supabase de *SQL Editor*, plak de inhoud van
-   `supabase/migrations/20261202000000_init.sql` en klik *Run*. Doe daarna hetzelfde met `supabase/seed.sql` (voorbeeldmenu).
+   `supabase/migrations/20261202000000_init.sql` en klik *Run*. Doe daarna hetzelfde met `supabase/seed.sql` (winkelmenu; alleen op een lege menutabel).
 3. **Mollie-sleutel** – kopieer in het Mollie-dashboard bij *Developers → API keys* de **test**-sleutel (`test_…`).
 4. **Functies installeren** – in deze map:
    ```
@@ -48,3 +48,6 @@ Je hebt nodig: een Supabase-account (gratis), een Mollie-account en de [Supabase
 - Prijzen in de browser zijn alleen voor de weergave: `create-order` rekent altijd met de prijzen uit de database.
 - Geannuleerde bestellingen worden niet automatisch terugbetaald; doe dat in het Mollie-dashboard.
 - Ophaaltijden zijn nu "zo snel mogelijk" of een tijdvak in de komende 3 uur. Openingstijden worden nog niet gecontroleerd.
+
+## Menuschermen
+De website bevat de 30 geprijsde gerechten uit de vier aangeleverde borden. Sides en sauzen worden per maaltijd gekozen. De borden geven geen aantal sauzen bij Family en Mega Platter: daar is geen verplichte sauskeuze toegevoegd. Toppings zijn voorlopig vrije tekst; de exacte toppinglijst ontbreekt. Er zijn geen losse sausprijzen of drankprijzen aangeleverd. De actuele serverfunctie `create-order` moet vóór livegang opnieuw worden uitgerold; een bestaande database met demo-items moet eerst bewust worden bijgewerkt via beheer.

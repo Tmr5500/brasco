@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const euro = c => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(c / 100);
 const time = d => new Date(d).toLocaleString('nl-NL', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
 
-const CATEGORIES = ['Peri Peri', 'BBQ', 'Loaded Potatoes', 'Meal Deals', 'Sides & Drinks'];
+const CATEGORIES = ["Meal Deals","Sharing Platters","Losse porties","Sides","Loaded Potatoes"];
 const STATUS = {
   pending_payment: 'Wacht op betaling', paid: 'Nieuw (betaald)', preparing: 'In bereiding', ready: 'Klaar',
   completed: 'Opgehaald', cancelled: 'Geannuleerd', failed: 'Betaling mislukt',

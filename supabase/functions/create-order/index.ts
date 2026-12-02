@@ -2,7 +2,7 @@
 // De prijzen komen altijd uit de database, nooit uit de browser.
 import { adminClient, corsHeaders, env, FLAVOURS, json, mollie } from "../_shared/common.ts";
 
-type CartLine = { id: string; flavour?: string; qty: number };
+type CartLine = { id: string; flavour?: string; qty: number; sides?: string[]; sauces?: string[]; extraMeat?: boolean; toppings?: string };
 type Customer = { name: string; phone: string; email?: string; pickupTime: string; note?: string };
 
 const PICKUP = /^(asap|([01]\d|2[0-3]):[0-5]\d)$/;
@@ -46,12 +46,15 @@ Deno.serve(async (req) => {
   const ids = [...new Set(lines.map((l) => String(l.id)))];
   const { data: menu, error: menuError } = await db
     .from("menu_items")
-    .select("id, name, price_cents, has_flavours, available")
+    .select("id, name, category, price_cents, has_flavours, available")
     .in("id", ids);
   if (menuError) return json({ error: "Menu kon niet worden geladen." }, 500);
 
   const byId = new Map(menu.map((m) => [m.id, m]));
   const orderLines = [];
+  const specs = [{"name":"Kippen bout","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"Halve kip","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"Filet strips","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"Wings","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"BBQ spare ribs","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"Ribs ‘n Sausage","category":"Meal Deals","side_count":1,"sauce_count":2},{"name":"Hele kip","category":"Sharing Platters","side_count":2,"sauce_count":6},{"name":"Mix platter","category":"Sharing Platters","side_count":2,"sauce_count":6},{"name":"Wings platter","category":"Sharing Platters","side_count":2,"sauce_count":6},{"name":"Family platter","category":"Sharing Platters","side_count":2,"sauce_count":0},{"name":"Mega platter","category":"Sharing Platters","side_count":2,"sauce_count":0},{"name":"BBQ special platter","category":"Sharing Platters","side_count":2,"sauce_count":6},{"name":"Kippenbout","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"Hele kip","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"Ribs","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"BBQ worst","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"Strips","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"Wings","category":"Losse porties","side_count":0,"sauce_count":0},{"name":"Fries","category":"Sides","side_count":0,"sauce_count":0},{"name":"Peri fries","category":"Sides","side_count":0,"sauce_count":0},{"name":"Coleslaw","category":"Sides","side_count":0,"sauce_count":0},{"name":"BBQ mais","category":"Sides","side_count":0,"sauce_count":0},{"name":"Peri rice","category":"Sides","side_count":0,"sauce_count":0},{"name":"Krieltjes","category":"Sides","side_count":0,"sauce_count":0},{"name":"Pulled chicken","category":"Loaded Potatoes","side_count":0,"sauce_count":0},{"name":"Peri chicken","category":"Loaded Potatoes","side_count":0,"sauce_count":0},{"name":"Hete kip","category":"Loaded Potatoes","side_count":0,"sauce_count":0},{"name":"BBQ worst","category":"Loaded Potatoes","side_count":0,"sauce_count":0},{"name":"Vega","category":"Loaded Potatoes","side_count":0,"sauce_count":0},{"name":"Create your own","category":"Loaded Potatoes","side_count":0,"sauce_count":0}];
+  const sidesAllowed = ["Fries","Peri rice","Peri fries","Coleslaw","Krieltjes","BBQ mais"];
+  const saucesAllowed = ["Spicy mayo","Peri mayo","Garlic mayo","Hot chilli","Brasco saus","Honing mosterd","BBQ saus"];
   for (const line of lines) {
     const item = byId.get(String(line.id));
     const qty = Number(line.qty);
@@ -59,7 +62,16 @@ Deno.serve(async (req) => {
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return json({ error: "Ongeldig aantal." }, 400);
     const flavour = item.has_flavours ? String(line.flavour ?? "") : "";
     if (item.has_flavours && !FLAVOURS.includes(flavour)) return json({ error: "Kies een smaak." }, 400);
-    orderLines.push({ menu_item_id: item.id, name: item.name, flavour, unit_price_cents: item.price_cents, qty });
+    const spec = specs.find(s=>s.name===item.name&&s.category===item.category);
+    const potato = item.category === "Loaded Potatoes";
+    const sides = Array.isArray(line.sides) ? line.sides : [];
+    const sauces = Array.isArray(line.sauces) ? line.sauces : [];
+    if(sides.length !== (spec?.side_count ?? 0) || sauces.length !== (potato ? 1 : (spec?.sauce_count ?? 0)) || sides.some(s=>!sidesAllowed.includes(s)) || sauces.some(s=>!saucesAllowed.includes(s))) return json({error:"Controleer de gekozen sides en sauzen."},400);
+    if(line.extraMeat && !potato) return json({error:"Extra vlees is alleen beschikbaar bij loaded potatoes."},400);
+    const extra = potato && line.extraMeat === true;
+    const toppings = potato ? clean(line.toppings,160) : "";
+    const details = [flavour, sides.length ? "Sides: "+sides.join(", ") : "", sauces.length ? "Sauzen: "+sauces.join(", ") : "", extra ? "Extra vlees" : "", toppings ? "Toppings: "+toppings : ""].filter(Boolean).join(" · ");
+    orderLines.push({ menu_item_id: item.id, name: item.name, flavour:details, unit_price_cents: item.price_cents + (extra?350:0), qty });
   }
   const total = orderLines.reduce((sum, l) => sum + l.unit_price_cents * l.qty, 0);
   if (total <= 0) return json({ error: "Ongeldig totaalbedrag." }, 400);
