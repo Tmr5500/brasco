@@ -179,3 +179,13 @@ header .navlinks a{font-size:15px}
 .hero h1 em{position:relative;display:inline-block;font-weight:600;font-style:italic;transform:rotate(-3deg) skewX(-4deg);transform-origin:left center;padding:0 0 .30em .025em;letter-spacing:-.04em}
 .hero-swoosh{position:absolute;left:1%;bottom:-.035em;width:103%;height:.31em;overflow:visible;color:var(--orange);pointer-events:none}
 @media(max-width:520px){.hero h1{margin-bottom:20px}.hero-sparks{width:.42em;right:-.47em}.hero-swoosh{width:98%}}
+
+/* Organic dry-brush signature and refined menu CTA */
+.hero h1 em{padding-bottom:.36em}
+.hero-swoosh{width:105%;height:.40em;bottom:-.015em;left:-1%}
+.hero .actions .primary{position:relative;isolation:isolate;min-height:56px;padding:15px 26px;gap:25px;border-radius:999px;background:linear-gradient(150deg,#ff9650 0%,#ff7429 38%,#e95014 100%);color:#1c1009;border:1px solid #ffc08b85;box-shadow:inset 0 1px 0 #ffffff60,inset 0 -2px 3px #8a260d33,0 3px 0 #a73612,0 8px 20px #0006;font-size:16px;font-weight:600;letter-spacing:0}
+.hero .actions .primary .menu-arrow{width:23px;height:23px;flex:none;transition:transform .22s ease}
+@media(hover:hover) and (pointer:fine){.hero .actions .primary:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:inset 0 1px 0 #ffffff80,0 5px 0 #a73612,0 12px 26px #0006}.hero .actions .primary:hover .menu-arrow{transform:translateX(4px)}}
+.hero .actions .primary:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0003,0 1px 0 #a73612}
+@media(max-width:520px){.hero .actions .primary{padding:13px 22px;gap:22px;min-height:51px;font-size:15px}.hero-swoosh{width:102%}}
+@media(prefers-reduced-motion:reduce){.menu-arrow{transition:none!important;transform:none!important}}
