@@ -51,3 +51,6 @@ Je hebt nodig: een Supabase-account (gratis), een Mollie-account en de [Supabase
 
 ## Menuschermen
 De website bevat de 30 geprijsde gerechten uit de vier aangeleverde borden. Sides en sauzen worden per maaltijd gekozen. De borden geven geen aantal sauzen bij Family en Mega Platter: daar is geen verplichte sauskeuze toegevoegd. Toppings zijn voorlopig vrije tekst; de exacte toppinglijst ontbreekt. Er zijn geen losse sausprijzen of drankprijzen aangeleverd. De actuele serverfunctie `create-order` moet vóór livegang opnieuw worden uitgerold; een bestaande database met demo-items moet eerst bewust worden bijgewerkt via beheer.
+
+## Openingstijden
+Vul in config.js openingHours per dag in met tijdvakken zoals [["12:00","21:00"]]; [] betekent gesloten, null betekent onbekend. specialHours kan per ISO-datum een afwijkend rooster bevatten. De indicator gebruikt Europe/Amsterdam en houdt rekening met tijdvakken over middernacht. Zonder bevestigde uren toont hij geen open/gesloten-claim. Dit is een weergave van het rooster, geen live personeelsstatus; de betaalserver handhaaft openingstijden nog niet.

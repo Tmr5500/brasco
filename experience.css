@@ -109,3 +109,43 @@
 .meal-options select,.meal-options textarea{min-width:0;max-width:70%;width:210px;padding:9px;font:inherit;color:var(--paper);background:#181411;border:1px solid #ffffff25;border-radius:8px}
 .meal-options .extra-option{justify-content:flex-start;min-height:40px;color:var(--paper)}
 @media(max-width:520px){.group-grid{grid-template-columns:1fr}.storefront .product.no-photo{min-height:100px}}
+
+/* Alive, but calm: restrained motion, useful shortcuts and honest store status. */
+.hero-meta{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:12px}
+.hero-meta .hero-kicker{margin:0}
+.shop-status{--status:#c5a58b;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;width:fit-content;padding:8px 12px;border:1px solid #ffffff20;background:#201b16e8;border-radius:999px;color:#f5e8dc;font-size:12px;font-weight:600;line-height:1.35;text-decoration:none}
+.shop-status i{width:8px;height:8px;border-radius:50%;background:var(--status);flex:none}
+.shop-status[data-shop-state=open]{--status:#7ce6a0;border-color:#76df963a}
+.shop-status[data-shop-state=closed]{--status:#ff7768;border-color:#ff776840}
+.shop-status small{font-size:10px;font-weight:400;color:#d0bfb1}
+.shop-status small:empty{display:none}
+.shop-status[data-shop-state=open] i{box-shadow:0 0 0 4px #7ce6a021;animation:open-pulse 2.8s ease-out infinite}
+@keyframes open-pulse{0%,100%{box-shadow:0 0 0 3px #7ce6a018}50%{box-shadow:0 0 0 7px #7ce6a000}}
+.location-status{margin:10px 0}
+.hours-details{font-size:13px;margin:6px 0 10px;color:var(--muted)}
+.hours-details summary{cursor:pointer;color:var(--paper);padding:8px 0}
+.hours-details dl{margin:7px 0;min-width:min(290px,75vw)}
+.hours-details dl div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;padding:6px 0}
+.hours-details dd{margin:0;text-align:right}
+.hero-embers{overflow:hidden}
+.hero-embers i{position:absolute;bottom:15%;left:var(--x);width:3px;height:3px;background:#ffb36b;border-radius:50%;opacity:0;box-shadow:0 0 8px #ff793d;animation:ember-drift 7s var(--delay) infinite ease-in}
+.hero-embers i:nth-child(1){--x:61%;--delay:0s}.hero-embers i:nth-child(2){--x:79%;--delay:-2s}.hero-embers i:nth-child(3){--x:91%;--delay:-5s}.hero-embers i:nth-child(4){--x:71%;--delay:-4s}.hero-embers i:nth-child(5){--x:87%;--delay:-1s}.hero-embers i:nth-child(6){--x:56%;--delay:-6s}
+@keyframes ember-drift{0%{transform:translate(0,0);opacity:0}18%{opacity:.55}75%{opacity:.25}100%{transform:translate(-30px,-170px);opacity:0}}
+.discover{padding-top:48px;padding-bottom:24px}
+.discover-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.discover-heading h2{font-size:clamp(28px,3.8vw,46px);margin:7px 0 0;line-height:1.08}
+.discover-all{font-size:13px;color:#ffad75;white-space:nowrap;padding:9px 0}
+.discover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.discover-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:22px;border:1px solid #ffffff18;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--paper);isolation:isolate;background:radial-gradient(ellipse at 100% 0%,#b14b2138,transparent 76%),linear-gradient(145deg,#2c2119,#1c1814);box-shadow:0 10px 25px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}
+.discover-share{background:radial-gradient(ellipse at 100% 0%,#b86d2e33,transparent 76%),linear-gradient(145deg,#292019,#1c1814)}
+.discover-potato{background:radial-gradient(ellipse at 100% 0%,#a78d3430,transparent 76%),linear-gradient(145deg,#28221a,#1c1814)}
+.discover-card::before{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#ff681e,transparent 80%);opacity:.55}
+.discover-card svg{position:absolute;right:13px;top:24px;width:clamp(55px,9vw,106px);height:auto;color:#ffae76;opacity:.72;z-index:-1;transform:rotate(-8deg);transition:transform .35s ease}
+.discover-number{position:absolute;top:19px;left:22px;font-size:9px;letter-spacing:.13em;color:#d9aa87;font-weight:600}
+.discover-card strong{font-family:Outfit,sans-serif;font-size:clamp(21px,2.4vw,31px);font-weight:500;line-height:1.05;max-width:90%;margin-bottom:7px}
+.discover-card>span:not(.discover-number){font-size:12px;color:#c9b8a9}
+.discover-card i{font-style:normal;position:absolute;right:18px;bottom:19px;color:#ffad75;font-size:18px}
+@media(hover:hover) and (pointer:fine){.discover-card:hover{transform:translateY(-5px);border-color:#ff914e88;box-shadow:0 16px 30px #0006}.discover-card:hover svg{transform:rotate(0) scale(1.09)}.discover-card:hover i{color:#fff2e8}}
+@media(prefers-reduced-motion:no-preference){.arrived{animation:soft-arrival .55s cubic-bezier(.2,.8,.2,1) both}.discover-card:nth-child(2).arrived,.pickup .steps>div:nth-child(2).arrived{animation-delay:.06s}.discover-card:nth-child(3).arrived,.pickup .steps>div:nth-child(3).arrived{animation-delay:.12s}@keyframes soft-arrival{from{transform:translateY(12px);opacity:.75}to{transform:translateY(0);opacity:1}}}
+@media(max-width:700px){.discover{padding-top:32px}.discover-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;gap:10px}.discover-card{flex:0 0 min(78vw,280px);scroll-snap-align:start;min-height:157px;padding:18px}.discover-card svg{width:82px}.discover-number{left:18px;top:16px}.discover-heading{align-items:center}.discover-heading h2{font-size:28px}.hero-meta{gap:9px 12px}.shop-status{font-size:11px;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){.hero-embers i{display:none}.shop-status i,.arrived{animation:none!important}}
