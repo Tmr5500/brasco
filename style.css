@@ -169,3 +169,7 @@ header .navlinks a{font-size:15px}
 .hero .actions .primary{font-size:17px}
 .eyebrow,.hero-kicker{font-weight:500}
 @media(max-width:520px){header .navlinks a{font-size:13px}.hero .actions .primary{font-size:15px}.hero .intro{font-size:14px}}
+
+/* Signature double underline beneath the hero headline */
+.hero h1 em{position:relative;display:inline-block;padding-bottom:18px}
+.hero h1 em::after{content:"";position:absolute;left:.08em;bottom:0;width:78%;height:9px;background:linear-gradient(90deg,#ff6a20,#ff8b46) 0 0/100% 2px no-repeat,linear-gradient(90deg,#ffffff88,#ffffff14) 0 7px/52% 2px no-repeat;opacity:.95;pointer-events:none}
