@@ -189,3 +189,7 @@ header .navlinks a{font-size:15px}
 .hero .actions .primary:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0003,0 1px 0 #a73612}
 @media(max-width:520px){.hero .actions .primary{padding:13px 22px;gap:22px;min-height:51px;font-size:15px}.hero-swoosh{width:102%}}
 @media(prefers-reduced-motion:reduce){.menu-arrow{transition:none!important;transform:none!important}}
+
+/* Softer hand-drawn accents, secondary to the headline */
+.hero-sparks{width:.36em;height:.39em;right:-.43em;top:.035em;color:#f6a16c;opacity:.82;transform:rotate(5deg)}
+@media(max-width:520px){.hero-sparks{width:.33em;height:.36em;right:-.38em}}
