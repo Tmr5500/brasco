@@ -74,3 +74,33 @@ h2{font-size:clamp(29px,3.8vw,48px)}
 
 /* Original Brasco artwork */
 .brand img{width:190px;height:auto;min-height:0;object-fit:contain}.flavour-visual{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);align-items:center;gap:24px}.flavour-pepper{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}.flavour-dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--flavour)}.flavour-item{gap:12px}.flavour-item h3{font-size:16px}@media(max-width:520px){.brand img{width:145px}.flavour-visual{grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:16px}.flavour-item{padding:9px 0}.flavour-item h3{font-size:14px}}
+
+/* Editorial landing page; original photograph and masks retained. */
+header{background:rgba(16,14,12,.94);backdrop-filter:blur(16px);border:0}
+header nav{display:grid;grid-template-columns:1fr auto 1fr;min-height:84px;gap:24px}
+header .brand{justify-self:start;min-width:0}
+header .brand img{width:184px}
+header .navlinks{gap:34px;align-items:center;font-size:14px;font-weight:500;color:#d0c8bf}
+header .navlinks a:hover{color:var(--orange)}
+#cartToggle{justify-self:end;background:transparent;color:var(--ink);border:1px solid #494039;border-radius:99px;padding:10px 15px;font-size:13px;font-weight:500;gap:9px}
+#cartToggle:hover{border-color:var(--orange)}
+#count{min-width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:var(--bg);font-size:12px;font-weight:700}
+.hero-inner{padding-top:74px;padding-bottom:88px}
+.hero-copy{max-width:570px}
+.hero-kicker{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.23em;color:#e3c9b3;margin:0 0 24px}
+.hero-kicker span{display:inline-block;width:28px;height:1px;background:var(--orange)}
+.hero h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(64px,7vw,104px);font-weight:500;line-height:1.04;letter-spacing:-.055em;margin:0 0 24px}
+.hero h1 em{color:var(--orange);font-weight:500}
+.hero .intro{font-size:17px;line-height:1.75;color:#c8bfb6;max-width:380px;margin:0}
+.hero .actions{align-items:center;gap:24px;margin-top:32px}
+.hero .actions .primary{padding:15px 23px;border-radius:7px;gap:28px;font-size:14px}
+.hero-location{display:flex;align-items:center;gap:7px;color:#c8bfb6;font-size:13px}
+.hero-location:hover{color:var(--orange)}
+.benefits{max-width:1256px;margin:auto;padding:20px 24px 28px;border-bottom:1px solid #2e2721;justify-content:center;gap:clamp(22px,6vw,90px)}
+.benefits span{font-size:13px;letter-spacing:.015em;font-weight:500}
+.benefits svg{width:19px;height:19px}
+.menu{padding-top:64px}
+.categories{top:84px}
+@media(min-width:851px){.hero{min-height:clamp(600px,calc(100svh - 160px),780px)}}
+@media(max-width:850px){header nav{gap:12px;min-height:76px}header .navlinks{gap:18px}.hero h1{font-size:clamp(56px,8vw,82px)}.hero-inner{padding-top:100px;padding-bottom:64px}.categories{top:76px}}
+@media(max-width:520px){header nav{display:flex;justify-content:space-between;min-height:72px}header .brand img{width:150px}#cartToggle{padding:8px 10px}.cart-label{display:none}.hero-inner{padding-top:235px;padding-bottom:28px}.hero h1{font-size:clamp(52px,13vw,68px);margin-bottom:16px}.hero-kicker{margin-bottom:16px}.hero .intro{font-size:15px;max-width:310px}.hero .actions{gap:16px;margin-top:22px;align-items:flex-start;flex-direction:column}.hero .actions .primary{padding:13px 20px}.benefits{gap:12px;padding:16px 10px 22px}.benefits span{font-size:11px}.benefits svg{width:15px;height:15px}.categories{top:72px}.menu{padding-top:42px}}
