@@ -160,3 +160,41 @@
 .storefront .location-status{padding:10px 15px;border-color:var(--status);font-size:14px}
 .storefront .location-status [data-status-text]{color:var(--status)}
 @media(max-width:520px){.storefront .hero-meta{gap:9px;margin-bottom:13px}.storefront .hero-meta .shop-status{min-width:0;padding:9px 13px;column-gap:8px}.storefront .hero-meta [data-status-text]{font-size:15px}.storefront .hero-meta .status-hours{font-size:10px}}
+
+/* Kinetic opening-hours sign and moving street-food brand ribbon */
+.storefront .hero-meta{gap:12px;margin-bottom:22px}
+.storefront .hero-meta .kinetic-status{position:relative;display:grid;grid-template-columns:37px minmax(0,1fr) auto 15px;align-items:center;gap:12px;min-width:0;width:min(100%,390px);padding:14px 15px;background:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--status) 17%,#171411),transparent 80%),linear-gradient(145deg,#29221c,#15120f);border:1px solid color-mix(in srgb,var(--status) 70%,#1b1512);border-radius:16px;box-shadow:0 6px 0 #090807,0 13px 28px #0005,inset 0 1px 0 #ffffff17;isolation:isolate;overflow:hidden;transition:border-color .25s,transform .25s}
+.kinetic-status::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 8px,#ffffff03 8px 10px);pointer-events:none}
+.status-orb{width:37px;height:37px;display:grid;place-items:center;position:relative;border-radius:50%;border:1px solid color-mix(in srgb,var(--status) 38%,transparent);background:color-mix(in srgb,var(--status) 9%,#15120f)}
+.storefront .hero-meta .status-orb i{width:10px;height:10px;background:var(--status);box-shadow:0 0 13px color-mix(in srgb,var(--status) 55%,transparent)}
+.status-orb b{position:absolute;inset:4px;border:1px dashed var(--status);border-radius:50%;opacity:.65}
+.kinetic-status[data-shop-state=open] .status-orb b{animation:status-spin 8s linear infinite}
+@keyframes status-spin{to{transform:rotate(360deg)}}
+.status-main,.status-side{display:flex;flex-direction:column;gap:4px;min-width:0}
+.status-kicker{font-size:8px;font-weight:700;color:#c5ab95;letter-spacing:.13em;white-space:nowrap}
+.storefront .hero-meta .kinetic-status [data-status-text]{font-family:Outfit,sans-serif;font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1;text-transform:uppercase;letter-spacing:-.025em;white-space:nowrap}
+.storefront .hero-meta .kinetic-status [data-status-detail]{font-size:11px;line-height:1.35;color:#e8d6c6}
+.status-side{border-left:1px solid #ffffff22;padding-left:12px;align-items:flex-start}
+.storefront .hero-meta .kinetic-status .status-hours{font-size:9px;letter-spacing:.14em;color:#d0b8a5;font-weight:600}
+.status-side>strong{font-family:Outfit,sans-serif;font-size:23px;line-height:1;letter-spacing:-.04em;color:#fff0df;white-space:nowrap;font-weight:600}
+.status-side>strong span{font-size:8px;letter-spacing:0}
+.status-timeline{display:block;width:100%;height:4px;background:#ffffff1a;border-radius:4px;overflow:hidden;margin-top:3px}
+.storefront .hero-meta .status-timeline i{display:block;width:0;height:100%;border-radius:4px;background:var(--status);animation:none;box-shadow:none;transition:width .4s}
+.status-arrow{align-self:start;color:#d8bba2;font-size:15px;line-height:1}
+@media(hover:hover) and (pointer:fine){.storefront .hero-meta .kinetic-status:hover{transform:translateY(-3px);border-color:var(--status)}}
+.brand-ribbon{position:relative;display:flex;align-items:stretch;overflow:hidden;background:#ff762c;color:#22120a;border-top:1px solid #ffbb8b;border-bottom:1px solid #cf4b12;box-shadow:0 6px 20px #0004}
+.ribbon-window{overflow:hidden;flex:1;min-width:0}
+.ribbon-track{display:flex;width:max-content;animation:brasco-marquee 30s linear infinite}
+.ribbon-track>div{display:flex;align-items:center;flex:none;gap:26px;padding:13px 13px 13px 13px;white-space:nowrap}
+.ribbon-track span{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:.055em;font-size:clamp(13px,1.5vw,19px);line-height:1.1}
+.ribbon-track b{font-size:18px;font-weight:500;line-height:1}
+@keyframes brasco-marquee{to{transform:translateX(-50%)}}
+.ribbon-motion{flex:none;display:grid;place-items:center;width:44px;background:#e65b1c;color:#24120a;border:0;border-left:1px solid #a93c16;cursor:pointer}
+.ribbon-motion svg{width:20px;height:20px}
+.ribbon-motion .play-icon,.brand-ribbon.is-paused .pause-icon{display:none}
+.brand-ribbon.is-paused .play-icon{display:block}
+.brand-ribbon.is-paused .ribbon-track,.brand-ribbon:focus-within .ribbon-track{animation-play-state:paused}
+@media(hover:hover){.brand-ribbon:hover .ribbon-track{animation-play-state:paused}}
+@media(max-width:520px){.storefront .hero-meta{margin-bottom:15px;gap:10px}.storefront .hero-meta .kinetic-status{grid-template-columns:28px minmax(0,1fr) auto 12px;gap:8px;padding:11px;width:min(100%,340px)}.status-orb{width:28px;height:28px}.status-kicker{font-size:7px;letter-spacing:.08em}.storefront .hero-meta .kinetic-status [data-status-text]{font-size:19px}.storefront .hero-meta .kinetic-status [data-status-detail]{font-size:10px}.status-side{padding-left:8px}.status-side>strong{font-size:19px}.status-side>strong span{font-size:7px}.ribbon-track>div{gap:18px;padding:10px 9px}.ribbon-track b{font-size:15px}.ribbon-motion{width:40px}}
+@media(max-width:350px){.storefront .hero-meta .kinetic-status{grid-template-columns:23px minmax(0,1fr) auto;gap:6px;padding:9px}.status-orb{width:23px;height:23px}.status-arrow{display:none}.storefront .hero-meta .kinetic-status [data-status-text]{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.kinetic-status .status-orb b{animation:none!important}.brand-ribbon .ribbon-track{animation:none!important}.ribbon-motion{display:none}}

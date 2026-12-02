@@ -30,7 +30,10 @@
     return {state:'closed',text:'Nu gesloten',detail:''};
   }
   function update(){
-    const state=status();
+    const now=new Date(), state=status(now);
+    const p=Object.fromEntries(clock.formatToParts(now).map(x=>[x.type,x.value]));
+    const minute=+p.hour*60 + +p.minute;
+    document.querySelectorAll('[data-day-progress]').forEach(node=>node.style.width=Math.max(0,Math.min(100,(minute-720)/480*100))+'%');
     document.querySelectorAll('[data-shop-state]').forEach(node=>{
       node.dataset.shopState=state.state;
       const text=node.querySelector('[data-status-text]'), detail=node.querySelector('[data-status-detail]');
@@ -55,6 +58,14 @@
     document.querySelector('#categories [data-cat="'+link.dataset.jumpCategory+'"]')?.click();
   }));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const ribbon=document.querySelector('.brand-ribbon'), motion=ribbon?.querySelector('.ribbon-motion');
+  if(motion){
+    let paused=reduced.matches;
+    const setMotion=()=>{ribbon.classList.toggle('is-paused',paused);motion.setAttribute('aria-pressed',String(paused));motion.setAttribute('aria-label',paused?'Beweging hervatten':'Beweging pauzeren');};
+    motion.addEventListener('click',()=>{paused=!paused;setMotion();});
+    reduced.addEventListener?.('change',e=>{paused=e.matches;setMotion();});
+    setMotion();
+  }
   if('IntersectionObserver' in window&&!reduced.matches){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(entry.isIntersecting){entry.target.classList.add('arrived');observer.unobserve(entry.target);}
