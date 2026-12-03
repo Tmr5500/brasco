@@ -27,3 +27,28 @@
   .heat-wisp{display:none}
 }
 @media(prefers-reduced-motion:reduce){.storefront .grill-atmosphere{display:none}}
+
+/* Desktop hero and benefits form one continuous warm grill scene. */
+@media(min-width:851px){
+  .storefront .hero{min-height:clamp(490px,calc(100svh - 205px),680px)}
+  .storefront .hero-inner{padding-top:clamp(28px,5vh,52px);padding-bottom:clamp(48px,7vh,69px)}
+  .storefront .hero h1{font-size:clamp(58px,6.1vw,96px);margin-bottom:20px}
+  .storefront .hero .intro{line-height:1.55}
+  .storefront .hero .actions{margin-top:24px}
+  .storefront .hero-meta{margin-bottom:13px}
+  .storefront .hero-hours.shop-status{margin-top:12px}
+  .storefront .hero-scroll{bottom:8px;gap:4px}
+  .storefront .hero-scroll span{height:16px}
+  .storefront .hero::after{background:linear-gradient(to top,#100e0c 0%,rgba(16,14,12,.91) 6%,rgba(16,14,12,.65) 16%,rgba(16,14,12,.26) 33%,transparent 53%),linear-gradient(to bottom,#100e0c 0%,rgba(16,14,12,.4) 9%,transparent 25%),linear-gradient(to left,rgba(16,14,12,.55),transparent 16%)}
+  .storefront .grill-atmosphere{mask-image:linear-gradient(to right,transparent 35%,#000 60%),linear-gradient(to top,transparent,#000 13%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 35%,#000 60%),linear-gradient(to top,transparent,#000 13%);-webkit-mask-composite:source-in}
+  .storefront .benefits{position:relative;isolation:isolate;overflow:hidden;max-width:none;margin:0;padding:16px 24px 21px;gap:clamp(24px,6vw,90px);background:#100e0c;border:0}
+  .storefront .benefits::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 0%,#e65b1e13,transparent 58%);opacity:.85}
+  .storefront .benefits span{font-size:13px;gap:9px}
+  .storefront .benefits svg{width:20px;height:20px;filter:drop-shadow(0 0 5px #ff712c45)}
+}
+@media(min-width:851px) and (max-height:740px){
+  .storefront .hero h1{font-size:clamp(53px,5.6vw,78px)}
+  .storefront .hero-inner{padding-top:24px;padding-bottom:45px}
+  .storefront .hero .actions{margin-top:18px}
+  .storefront .hero .actions .primary{min-height:49px;padding-block:12px}
+}
