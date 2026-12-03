@@ -365,6 +365,15 @@ const euro = cents => new Intl.NumberFormat('nl-NL', { style: 'currency', curren
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const findItem = id => menu.find(m => m.id === id);
 const safeImage = src => /^[\w./-]+$|^https:\/\//.test(src || '') ? src : '';
+const productPhotos = p => {
+  if (p.id === 'meal-ribsaus' || (p.category === 'Meal Deals' && /ribs.*(?:sausage|worst)/i.test(p.name))) {
+    return [{src:'IMG_1881.JPG',alt:'BBQ ribs'},{src:'IMG_1930.jpg',alt:'BBQ worst'}];
+  }
+  const src = safeImage(p.image);
+  return src ? [{src,alt:p.name}] : [];
+};
+const photoMarkup = (photos, cls, lazy=false) => photos.length ? '<div class="'+cls+(photos.length>1?' photo-duo':'')+'">'+photos.map(p=>'<img '+(lazy?'loading="lazy" decoding="async" ':'')+'src="'+esc(p.src)+'" alt="'+esc(p.alt)+'">').join('')+'</div>' : '';
+
 
 async function loadMenu() {
   if (!LIVE) { menu = demoMenu; return; }
@@ -396,9 +405,9 @@ function drawMenu() {
   el('menuCount').textContent = menu.length ? shown.length + (shown.length === 1 ? ' gerecht' : ' gerechten') : '';
   if (!menu.length) return;
   const render = p => {
-    const img = safeImage(p.image);
-    return '<article class="product '+(img?'has-photo':'no-photo')+'">'+
-      (img?'<div class="product-media"><img loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+esc(p.name)+'"></div>':'')+
+    const photos = productPhotos(p);
+    return '<article class="product '+(photos.length?'has-photo':'no-photo')+'">'+
+      photoMarkup(photos,'product-media',true)+
       '<div class="product-content"><h3>'+esc(p.name)+'</h3>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+
       '<div class="product-bottom"><strong>'+euro(p.price_cents)+'</strong><button class="add" data-add="'+esc(p.id)+'" aria-label="Kies '+esc(p.name)+'">+</button></div></div></article>';
   };
@@ -450,14 +459,14 @@ function openModal(title, html) {
 function choose(id) {
   const item = findItem(id);
   if (!item) return;
-  const img = safeImage(item.image);
+  const photos = productPhotos(item);
   const choices = item.has_flavours ? '<fieldset class="flavour-options"><legend>Kies jouw smaak</legend>' +
     flavours.map((f,i) => '<label style="--choice:' + flavourInfo[i].color + '"><input type="radio" name="flavour" value="' + esc(f) + '" ' + (i===preferredFlavour?'checked':'') + '><span class="choice-dot"></span><span>' + esc(f) + '<small>' + esc(flavourInfo[i].level) + '</small></span></label>').join('') + '</fieldset>' : '';
   const potato=item.category==='Loaded Potatoes';
   const selectRows=(name,choices,n,label)=>n?'<fieldset class="meal-options"><legend>'+label+'</legend>'+Array.from({length:n},(_,i)=>'<label>'+label+' '+(i+1)+'<select name="'+name+'">'+choices.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></label>').join('')+'</fieldset>':'';
   const included=selectRows('side',sideChoices,item.side_count||0,'Side')+selectRows('sauce',sauceChoices,item.sauce_count||0,'Saus');
   const potatoOptions=potato?'<fieldset class="meal-options"><legend>Jouw loaded potato</legend><label>Toppings / samenstelling<textarea id="potatoToppings" maxlength="160" placeholder="Geef je gewenste toppings door"></textarea></label>'+selectRows('sauce',sauceChoices,1,'Saus')+'<label class="extra-option"><input id="extraMeat" type="checkbox"> Extra vlees + € 3,50</label></fieldset>':'';
-  openModal(item.name, (img ? '<div class="modal-photo"><img src="' + esc(img) + '" alt="' + esc(item.name) + '"></div>' : '') +
+  openModal(item.name, photoMarkup(photos,'modal-photo') +
     '<p class="modal-description">' + esc(item.description) + '</p>' + choices + included + potatoOptions +
     '<div class="modal-quantity"><span>Aantal</span><div><button type="button" id="qtyDown" aria-label="Minder">−</button><output id="modalQty">1</output><button type="button" id="qtyUp" aria-label="Meer">+</button></div></div>' +
     '<button type="button" class="primary full" id="confirmAdd">Toevoegen · ' + euro(item.price_cents) + '</button>');
@@ -555,6 +564,7 @@ document.addEventListener('error', e => {
   if (!(img instanceof HTMLImageElement)) return;
   const media = img.closest('.product-media,.modal-photo');
   if (!media) return;
+  if (media.classList.contains('photo-duo') && media.querySelectorAll('img').length > 1) { img.remove(); media.classList.remove('photo-duo'); return; }
   const product = media.closest('.product');
   if (product) { product.classList.remove('has-photo'); product.classList.add('no-photo'); }
   media.remove();
