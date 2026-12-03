@@ -349,7 +349,7 @@ const demoMenu = [
     0,
     "Create your own"
   ]
-].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:''}));
+].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:id==='side-3'?'IMG_1872.webp':''}));
 const menuSpec=(p)=>demoMenu.find(m=>m.name===p.name&&m.category===p.category)||{};
 
 let menu = [];
@@ -373,7 +373,7 @@ async function loadMenu() {
       headers: { apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey },
     });
     if (!res.ok) throw new Error(res.status);
-    menu = (await res.json()).map(p=>({...menuSpec(p),...p}));
+    menu = (await res.json()).map(p=>{const spec=menuSpec(p);return {...spec,...p,image:p.image||spec.image||''};});
   } catch (err) {
     console.error('Menu laden mislukt', err);
     menu = [];
@@ -542,6 +542,16 @@ el('modalClose').onclick = () => el('modal').close();
 el('checkout').onclick = checkout;
 el('cartNote').textContent = LIVE ? 'Afhalen · betalen via iDEAL' : 'Demo · Er wordt nog geen echte bestelling geplaatst.';
 
+// Hide an unavailable photo gracefully instead of displaying a broken image.
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  const media = img.closest('.product-media,.modal-photo');
+  if (!media) return;
+  const product = media.closest('.product');
+  if (product) { product.classList.remove('has-photo'); product.classList.add('no-photo'); }
+  media.remove();
+}, true);
 loadMenu().then(() => { drawMenu(); drawCart(); });
 drawMenu();
 
