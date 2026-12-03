@@ -349,7 +349,7 @@ const demoMenu = [
     0,
     "Create your own"
   ]
-].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:id==='side-3'?'IMG_1872.webp':''}));
+].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:id==='side-3'?'IMG_1872.JPG':''}));
 const menuSpec=(p)=>demoMenu.find(m=>m.name===p.name&&m.category===p.category)||{};
 
 let menu = [];
@@ -373,7 +373,7 @@ async function loadMenu() {
       headers: { apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey },
     });
     if (!res.ok) throw new Error(res.status);
-    menu = (await res.json()).map(p=>{const spec=menuSpec(p);return {...spec,...p,image:p.image||spec.image||''};});
+    menu = (await res.json()).map(p=>{const spec=menuSpec(p);return {...spec,...p,image:spec.image||p.image||''};});
   } catch (err) {
     console.error('Menu laden mislukt', err);
     menu = [];
