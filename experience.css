@@ -317,3 +317,22 @@
 .storefront .ribbon-motion svg{width:15px;height:15px}
 @media(max-width:520px){.storefront .ribbon-track{animation-duration:34s}.storefront .ribbon-track>div{gap:26px;padding:12px 13px}.storefront .ribbon-track .ribbon-phrase{font-size:18px}.storefront .ribbon-track .ribbon-separator{width:17px}.storefront .ribbon-motion{width:30px}}
 @media(prefers-reduced-motion:reduce){.storefront .ribbon-track{animation:none!important}}
+
+/* Desktop: low-profile sticky menu category cards, leaving space for dishes. */
+@media(min-width:851px){
+  .storefront .menu .categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:sticky;top:84px;gap:8px;margin:0 0 18px;padding:8px 0 10px;background:#100e0c;z-index:4;border-bottom:1px solid #ffffff12}
+  .storefront .menu .category,.storefront .menu .category.active{min-height:60px;padding:9px 10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;border-radius:9px;box-shadow:0 2px 0 #090807}
+  .storefront .menu .category .cat-top{margin:0;order:2;width:100%;justify-content:flex-start}
+  .storefront .menu .category .cat-index,.storefront .menu .category .cat-label,.storefront .menu .category .cat-bottom{display:none}
+  .storefront .menu .category .cat-title{order:1;font-size:clamp(14px,1.35vw,19px);font-weight:650;line-height:1.13;min-height:0;letter-spacing:-.025em}
+  .storefront .menu .category .cat-count{font-size:10px;line-height:1.1}
+  .storefront .menu .category::before{height:45%;opacity:.09}
+  .storefront .menu .category::after{height:2px}
+  .storefront .menu .category.active{box-shadow:0 2px 0 #090807,0 4px 12px #0003}
+  .storefront .menu .category:hover{transform:translateY(-1px)}
+  .storefront .menu .cart{top:170px}
+}
+@media(min-width:851px) and (max-width:1050px){
+  .storefront .menu .category,.storefront .menu .category.active{padding:8px 7px;min-height:60px}
+  .storefront .menu .category .cat-title{font-size:14px}
+}
