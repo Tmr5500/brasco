@@ -30,15 +30,14 @@
     return {state:'closed',text:'Nu gesloten',detail:''};
   }
   function update(){
-    const now=new Date(), state=status(now);
-    const p=Object.fromEntries(clock.formatToParts(now).map(x=>[x.type,x.value]));
-    const minute=+p.hour*60 + +p.minute;
-    document.querySelectorAll('[data-day-progress]').forEach(node=>node.style.width=Math.max(0,Math.min(100,(minute-720)/480*100))+'%');
+    const state=status();
     document.querySelectorAll('[data-shop-state]').forEach(node=>{
       node.dataset.shopState=state.state;
       const text=node.querySelector('[data-status-text]'), detail=node.querySelector('[data-status-detail]');
       if(text.textContent!==state.text)text.textContent=state.text;
       if(detail.textContent!==state.detail)detail.textContent=state.detail;
+      const kicker=node.querySelector('[data-status-kicker]');
+      if(kicker){const label=state.state==='open'?'DE GRILL STAAT AAN!':state.state==='closed'?'TOT STRAKS BIJ BRASCO!':'BRASCO KRAAIENNEST';if(kicker.textContent!==label)kicker.textContent=label;}
     });
   }
   const weekly=document.getElementById('weeklyHours');
