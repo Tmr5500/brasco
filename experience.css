@@ -336,3 +336,15 @@
   .storefront .menu .category,.storefront .menu .category.active{padding:8px 7px;min-height:60px}
   .storefront .menu .category .cat-title{font-size:14px}
 }
+
+/* Quiet brand ticker: a small tonal detail, not a competing banner. */
+.storefront .brand-ribbon{background:#17120f;color:#c6a58b;border-top:1px solid #39281e;border-bottom:1px solid #2e231b;min-height:0;box-shadow:none}
+.storefront .ribbon-track{animation-duration:72s}
+.storefront .ribbon-track>div{padding-block:8px;gap:clamp(24px,4vw,60px)}
+.storefront .ribbon-track .ribbon-phrase{font-size:clamp(12px,1.05vw,15px);font-weight:500;letter-spacing:.015em;line-height:1.2;color:#c6a58b}
+.storefront .ribbon-track .ribbon-emphasis{font-style:normal;font-weight:550;color:#d4ad8c}
+.storefront .ribbon-track .ribbon-separator{width:3px;height:3px;border-radius:50%;transform:none;background:#d18b58;opacity:.65}
+.storefront .ribbon-motion{background:transparent;color:#c6a58b;width:30px;opacity:.6}
+.storefront .ribbon-motion:hover,.storefront .ribbon-motion:focus-visible{background:#302219;color:#f1c7a6;opacity:1}
+.storefront .ribbon-motion svg{width:12px;height:12px}
+@media(max-width:700px){.storefront .ribbon-track{animation-duration:54s}.storefront .ribbon-track>div{padding-block:7px}.storefront .ribbon-track .ribbon-phrase{font-size:12px}}
