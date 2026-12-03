@@ -396,6 +396,7 @@ async function loadMenu() {
 }
 
 function drawMenu() {
+  const previousCategoryScroll=el('categories').scrollLeft;
   el('categories').innerHTML = categories.map((c, i) => {
     const design = categoryDesign[i];
     const count = i === 0 ? menu.length : menu.filter(p => p.category === c).length;
@@ -405,6 +406,7 @@ function drawMenu() {
       '<span class="cat-label">'+esc(design.label)+'</span><strong class="cat-title">'+esc(design.title)+'</strong>'+
       '<span class="cat-bottom"><span class="cat-note">'+esc(design.note)+'</span><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="'+(active?'m5 12 4 4 10-10':'M5 12h14m-6-6 6 6-6 6')+'" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>';
   }).join('');
+  el('categories').scrollLeft=previousCategoryScroll;
   el('categoryTitle').textContent = categories[selected];
   const shown = menu.filter(p => !selected || p.category === categories[selected]);
   el('menuCount').textContent = menu.length ? shown.length + (shown.length === 1 ? ' gerecht' : ' gerechten') : '';
@@ -437,6 +439,7 @@ function drawCart() {
   el('total').textContent = euro(total);
   el('checkout').disabled = !count;
   el('mobileCount').textContent = count;
+  el('mobileCountLabel').textContent = count===1?'gerecht':'gerechten';
   el('mobileTotal').textContent = el('total').textContent;
   el('mobileCart').hidden = !count;
   try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
@@ -547,20 +550,56 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if (d.cat !== undefined) { selected = +d.cat; drawMenu(); const active=el('categories').querySelector('.active'); if(active) active.focus({preventScroll:true}); }
+  if (d.cat !== undefined) { selected = +d.cat; drawMenu(); const active=el('categories').querySelector('.active'); if(active){active.focus({preventScroll:true});if(innerWidth<=700){const rail=el('categories');rail.scrollLeft=Math.max(0,active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2);}} }
   if (d.add !== undefined) choose(d.add);
   if (d.plus !== undefined) { cart[+d.plus].qty = Math.min(cart[+d.plus].qty + 1, 50); drawCart(); }
   if (d.minus !== undefined) { const i = +d.minus; if (--cart[i].qty === 0) cart.splice(i, 1); drawCart(); }
 });
 
-el('cartToggle').onclick = () => {
-  el('cart').classList.add('open');
-  if (innerWidth > 850) el('cart').scrollIntoView({ block: 'center', behavior: 'smooth' });
-};
-el('mobileCart').onclick = () => el('cartToggle').click();
-el('closeCart').onclick = () => el('cart').classList.remove('open');
-el('modalClose').onclick = () => el('modal').close();
-el('checkout').onclick = checkout;
+const mobileLayout=matchMedia('(max-width: 850px)');
+let previousCartFocus=null;
+let cartScrollY=0;
+function closeCartSheet(restoreFocus=true){
+  const sheet=el('cart'), wasOpen=sheet.classList.contains('open');
+  sheet.classList.remove('open');
+  sheet.removeAttribute('role');sheet.removeAttribute('aria-modal');
+  el('cartBackdrop').hidden=true;
+  el('cartToggle').removeAttribute('aria-expanded');
+  const locked=document.body.classList.contains('cart-sheet-open');
+  document.body.classList.remove('cart-sheet-open');
+  document.body.style.removeProperty('--cart-scroll-y');
+  if(locked)window.scrollTo({top:cartScrollY,behavior:'instant'});
+  if(wasOpen&&restoreFocus&&previousCartFocus?.isConnected&&!previousCartFocus.hidden)previousCartFocus.focus({preventScroll:true});
+  previousCartFocus=null;
+}
+function openCartSheet(trigger){
+  const sheet=el('cart');
+  if(!mobileLayout.matches){sheet.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
+  if(sheet.classList.contains('open'))return;
+  previousCartFocus=trigger;cartScrollY=window.scrollY;
+  document.body.style.setProperty('--cart-scroll-y',(-cartScrollY)+'px');
+  document.body.classList.add('cart-sheet-open');
+  sheet.classList.add('open');sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+  el('cartBackdrop').hidden=false;el('cartToggle').setAttribute('aria-expanded','true');
+  el('closeCart').focus({preventScroll:true});
+}
+el('cartToggle').onclick=()=>openCartSheet(el('cartToggle'));
+el('mobileCart').onclick=()=>openCartSheet(el('mobileCart'));
+el('closeCart').onclick=()=>closeCartSheet();
+el('cartBackdrop').onclick=()=>closeCartSheet();
+mobileLayout.addEventListener?.('change',()=>closeCartSheet(false));
+document.addEventListener('keydown',e=>{
+  if(!mobileLayout.matches||!el('cart').classList.contains('open')||el('modal').open)return;
+  if(e.key==='Escape'){e.preventDefault();closeCartSheet();return;}
+  if(e.key==='Tab'){
+    const controls=[...el('cart').querySelectorAll('button:not(:disabled),a[href],input:not(:disabled)')].filter(n=>n.getClientRects().length);
+    if(!controls.length)return;
+    const first=controls[0],last=controls[controls.length-1],active=document.activeElement;
+    if(!el('cart').contains(active)||(e.shiftKey&&active===first)||(!e.shiftKey&&active===last)){e.preventDefault();(e.shiftKey?last:first).focus();}
+  }
+});
+el('modalClose').onclick=()=>el('modal').close();
+el('checkout').onclick=()=>{closeCartSheet(false);checkout();};
 el('cartNote').textContent = LIVE ? 'Afhalen · betalen via iDEAL' : 'Demo · Er wordt nog geen echte bestelling geplaatst.';
 
 // Hide an unavailable photo gracefully instead of displaying a broken image.
