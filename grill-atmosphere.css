@@ -1,0 +1,29 @@
+/* Experimental charcoal atmosphere: non-interactive, confined to hero image. */
+.storefront .grill-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;mask-image:linear-gradient(to right,transparent 35%,#000 60%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 35%,#000 60%,#000 100%)}
+.coal-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 82% 89%,rgba(255,87,18,.24),rgba(213,52,10,.08) 27%,transparent 55%),radial-gradient(ellipse at 98% 73%,rgba(255,133,44,.12),transparent 38%);opacity:.58;animation:charcoal-breathe 7s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes charcoal-breathe{0%,100%{opacity:.42;transform:scale(1)}30%{opacity:.69}53%{opacity:.49}76%{opacity:.85;transform:scale(1.025)}}
+.grill-sparks{position:absolute;inset:0;overflow:hidden}
+.grill-spark{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#ffbc75;box-shadow:0 0 3px 1px #ff852f9c,0 0 11px #ff521cbb;opacity:0;transform-origin:center;animation:grill-ember-rise var(--duration) var(--delay) infinite linear;will-change:transform,opacity}
+.grill-spark:nth-child(3n){background:#ffe0a7;box-shadow:0 0 4px #ffb064,0 0 10px #f94a0f}
+.grill-spark:nth-child(4n){background:#ff7136}
+.grill-spark.spark-streak{height:calc(var(--size)*2.5);border-radius:65% 35% 50% 50%;background:linear-gradient(0deg,#ffdf9a,#ff8033 65%,#ff4a1600)}
+@keyframes grill-ember-rise{
+  0%{opacity:0;transform:translate(0,10px) scale(.5) rotate(-12deg)}
+  9%{opacity:.9;transform:translate(3px,-10px) scale(1) rotate(8deg)}
+  24%{opacity:.62;transform:translate(calc(var(--drift)*.26),calc(var(--rise)*-.26)) scale(.86) rotate(-18deg)}
+  40%{opacity:.95;transform:translate(calc(var(--drift)*.56 + 8px),calc(var(--rise)*-.48)) scale(.72) rotate(18deg)}
+  63%{opacity:.36;transform:translate(calc(var(--drift)*.76 - 7px),calc(var(--rise)*-.78)) scale(.56) rotate(-5deg)}
+  83%,100%{opacity:0;transform:translate(var(--drift),calc(-1 * var(--rise))) scale(.2) rotate(24deg)}
+}
+/* Small, diffuse flame-like tongues in the lower edge, not emoji flames. */
+.heat-wisp{position:absolute;bottom:2%;left:77%;width:clamp(35px,6vw,88px);height:clamp(45px,9vw,115px);border-radius:55% 40% 40% 55%;background:radial-gradient(ellipse at 52% 92%,#ffba5919 0%,#ff772b24 22%,#fc461410 47%,transparent 72%);filter:blur(8px);transform-origin:50% 100%;opacity:0;animation:grill-heat-flicker 8.6s ease-in-out infinite;mix-blend-mode:screen}
+.heat-wisp-two{left:92%;bottom:10%;width:clamp(28px,4.6vw,68px);height:clamp(40px,7vw,98px);animation-duration:10.4s;animation-delay:-4.8s}
+@keyframes grill-heat-flicker{0%,16%,62%,100%{opacity:0;transform:scale(.7,.4) skewX(-5deg)}24%{opacity:.65;transform:scale(.9,1.25) skewX(9deg)}34%{opacity:.38;transform:scale(1,.75) skewX(-8deg)}44%{opacity:.58;transform:scale(.8,1.04) skewX(7deg)}}
+@media(max-width:700px){
+  .storefront .grill-atmosphere{height:clamp(260px,76vw,490px);bottom:auto;mask-image:linear-gradient(to bottom,#000 0%,#000 52%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 52%,transparent 100%)}
+  .grill-spark{left:calc((var(--x) - 52%) * 2);animation-duration:calc(var(--duration) * .85);--rise:160px!important}
+  .grill-spark:nth-child(n+12){display:none}
+  .coal-glow{background:radial-gradient(ellipse at 72% 80%,#ff681e26,transparent 55%)}
+  .heat-wisp{display:none}
+}
+@media(prefers-reduced-motion:reduce){.storefront .grill-atmosphere{display:none}}
