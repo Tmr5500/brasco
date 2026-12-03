@@ -141,3 +141,46 @@
   .storefront .product h3{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.storefront .hero-copy{animation:none}}
+
+/* Photography: keep the original landscape composition, avoid tall narrow crops. */
+.storefront .product .product-media:not(.placeholder){aspect-ratio:3/2;position:relative;height:auto;min-height:0;background:#100e0c}
+.storefront .product .product-media:not(.placeholder) img{display:block;position:static;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;transform:none}
+.storefront .product .product-media:not(.placeholder)::after{display:none;content:none}
+.storefront .product .product-media.photo-duo,.storefront .modal-photo.photo-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);aspect-ratio:3/1;height:auto;gap:3px;background:#100e0c}
+.storefront .modal-photo{height:auto;aspect-ratio:3/2;background:#100e0c}
+.storefront .modal-photo img{width:100%;height:100%;object-fit:contain;object-position:center}
+.storefront .discover-visual:not(.potato-art){aspect-ratio:3/2}
+.storefront .discover-visual img{object-fit:contain;object-position:center}
+.storefront .discover-visual:not(.potato-art)::after{display:none}
+@media(hover:hover) and (pointer:fine){.storefront .product:hover .product-media img,.storefront .discover-card:hover .discover-visual img{transform:none}}
+/* Quiet opening-hours line in the text area below the CTA, never across the food image. */
+.storefront .hero-meta{margin-bottom:14px}
+.storefront .hero-hours.shop-status{--hours-accent:#d1b497;display:inline-flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px 8px;max-width:100%;width:fit-content;margin-top:16px;padding:4px 0;min-height:32px;background:transparent;border:0;border-radius:4px;box-shadow:none;color:#cab7a4;font-size:12px;font-weight:400;line-height:1.4;transform:none}
+.storefront .hero-hours[data-shop-state=open]{--hours-accent:#a7d6a5}
+.storefront .hero-hours[data-shop-state=closed]{--hours-accent:#eea28c}
+.storefront .hero-hours .hero-hours-dot{display:block;width:7px;height:7px;border-radius:50%;background:var(--hours-accent);flex:none}
+.storefront .hero-hours[data-shop-state=open] .hero-hours-dot{animation:hours-breathe 3s ease-in-out infinite}
+@keyframes hours-breathe{0%,100%{box-shadow:0 0 0 0 #a7d6a500}50%{box-shadow:0 0 0 3px #a7d6a52b}}
+.storefront .hero-hours [data-status-text]{font:650 13px/1.35 Outfit,sans-serif;color:var(--hours-accent)}
+.storefront .hero-hours [data-status-detail],.storefront .hero-hours .hero-hours-week{font:500 11px/1.35 'Plus Jakarta Sans',sans-serif;color:#c5b5a5}
+.storefront .hero-hours .hero-hours-separator{opacity:.5}
+.storefront .hero-hours:hover .hero-hours-week{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+  .storefront .hero-inner{padding-top:clamp(195px,57vw,340px);padding-bottom:23px}
+  .storefront .hero::before{height:clamp(260px,76vw,490px);background-position:66% top}
+  .storefront .hero-meta:has(.hero-kicker:only-child){display:none}
+  .storefront .hero .actions{gap:7px;margin-top:18px}
+  .storefront .hero-location{min-height:24px}
+  .storefront .hero-hours.shop-status{margin-top:5px;font-size:11px;min-height:29px;gap:4px 6px}
+  .storefront .hero-hours [data-status-text]{font-size:12px}
+  .storefront .hero-hours [data-status-detail],.storefront .hero-hours .hero-hours-week{font-size:10px}
+  .storefront .product.has-photo{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .storefront .product.has-photo .product-media{width:100%;height:auto;min-height:0;aspect-ratio:3/2}
+  .storefront .product.has-photo .product-media img{position:static;inset:auto;object-fit:contain;transform:none}
+  .storefront .product.has-photo .product-media.photo-duo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);aspect-ratio:3/1}
+  .storefront .product.has-photo .product-content{padding:12px 14px;gap:3px}
+  .storefront .product.has-photo .product-bottom{margin-top:4px}
+  .storefront .product.has-photo .product-media::after{display:none}
+  .storefront .group-grid{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){.storefront .hero-hours-dot{animation:none!important}}
