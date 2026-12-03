@@ -349,7 +349,7 @@ const demoMenu = [
     0,
     "Create your own"
   ]
-].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:id==='side-3'?'IMG_1872.JPG':''}));
+].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:({"side-3":"IMG_1872.JPG","meal-ribs":"IMG_1881.JPG","loose-ribs":"IMG_1881.JPG","share-whole":"IMG_1890.JPG","loose-whole":"IMG_1890.JPG"})[id]||''}));
 const menuSpec=(p)=>demoMenu.find(m=>m.name===p.name&&m.category===p.category)||{};
 
 let menu = [];
