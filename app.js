@@ -11,7 +11,7 @@ const flavourInfo = [
   {color:'#f26a1f',level:'PITTIG',description:'Een uitgesproken peri peri smaak voor wie van pit houdt.'},
   {color:'#d8141b',level:'EXTRA PITTIG',description:'Onze extra pittige keuze voor liefhebbers van warmte.'}
 ];
-const categoryArt = ["<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 15h44M10 24h44M10 33h44M17 10v28M32 10v28M47 10v28\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 17h52l-6 24H12L6 17Zm4 0 12-9h20l12 9M24 25h16M27 33h10\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 17h52l-6 24H12L6 17Zm4 0 12-9h20l12 9M24 25h16M27 33h10\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 30C4 18 19 5 35 9c11 3 17 10 12 20-4 9-17 12-28 7l-4 5-7-5 4-6ZM22 16c7-4 15-3 20 3\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 16h26l-4 25H12L8 16Zm4 0 2-9m6 9V5m7 11 2-9M39 10h17l-3 31H42l-3-31Zm-2 0h21M49 10l4-7\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","<svg viewBox=\"0 0 64 48\" fill=\"none\" aria-hidden=\"true\"><path d=\"M7 25c0-11 13-17 25-17s25 6 25 17-11 15-25 15S7 36 7 25Zm8-4 9 6 8-11 8 11 9-6M17 31h30\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"];
+const categoryDesign = [{"label":"Het complete menu","title":"Alles","note":"Alle gerechten"},{"label":"Voor jezelf","title":"Meal Deals","note":"Een complete maaltijd"},{"label":"Samen genieten","title":"Sharing Platters","note":"Meer om te delen"},{"label":"Van de grill","title":"Losse porties","note":"Jouw favorieten"},{"label":"Iets erbij","title":"Sides","note":"Maak het compleet"},{"label":"Rijk gevuld","title":"Loaded Potatoes","note":"Jouw favoriete toppings"}];
 let preferredFlavour = 0;
 let feedbackTimer;
 
@@ -382,8 +382,15 @@ async function loadMenu() {
 }
 
 function drawMenu() {
-  el('categories').innerHTML = categories.map((c, i) =>
-    '<button class="category ' + (selected === i ? 'active' : '') + '" data-cat="' + i + '" aria-pressed="' + (selected === i) + '"><span class="category-art">' + categoryArt[i] + '</span><span>' + esc(c) + '</span></button>').join('');
+  el('categories').innerHTML = categories.map((c, i) => {
+    const design = categoryDesign[i];
+    const count = i === 0 ? menu.length : menu.filter(p => p.category === c).length;
+    const active = selected === i;
+    return '<button type="button" class="category category-'+i+(active?' active':'')+'" data-cat="'+i+'" aria-pressed="'+active+'" aria-label="'+esc(c)+'">'+
+      '<span class="cat-top"><span class="cat-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="cat-count">'+count+' '+(count===1?'gerecht':'gerechten')+'</span></span>'+
+      '<span class="cat-label">'+esc(design.label)+'</span><strong class="cat-title">'+esc(design.title)+'</strong>'+
+      '<span class="cat-bottom"><span class="cat-note">'+esc(design.note)+'</span><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="'+(active?'m5 12 4 4 10-10':'M5 12h14m-6-6 6 6-6 6')+'" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>';
+  }).join('');
   el('categoryTitle').textContent = categories[selected];
   const shown = menu.filter(p => !selected || p.category === categories[selected]);
   el('menuCount').textContent = menu.length ? shown.length + (shown.length === 1 ? ' gerecht' : ' gerechten') : '';

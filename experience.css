@@ -229,3 +229,32 @@
 @media(hover:hover) and (pointer:fine){.storefront .discover-card:hover{transform:translateY(-5px);border-color:var(--tile);box-shadow:0 10px 0 #090807,0 20px 34px #0006}.storefront .discover-card:hover .discover-visual img{transform:scale(1.055)}.storefront .discover-card:hover .potato-drawing{transform:rotate(-2deg) scale(1.04)}.storefront .discover-card:hover .discover-next{transform:translateX(2px);background:#20140d;color:#fff1df;border-color:#20140d}.storefront .discover-card:hover .discover-next svg{transform:none}}
 @media(max-width:850px){.storefront .discover-grid{gap:12px}.storefront .discover-body{padding:16px 13px;min-height:115px}.storefront .discover-card .discover-body strong{font-size:clamp(20px,3vw,28px)}.storefront .discover-next{width:33px;height:33px}.storefront .discover-next svg{width:17px!important;height:17px!important}}
 @media(max-width:700px){.storefront .discover{padding-top:36px}.storefront .discover-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 15px}.storefront .discover-card{flex:0 0 min(78vw,320px);scroll-snap-align:start}.storefront .discover-visual{aspect-ratio:1.65}.storefront .discover-body{padding:17px;min-height:112px}.storefront .discover-card .discover-body strong{font-size:29px}.storefront .discover-heading{gap:12px;margin-bottom:18px}.storefront .discover-heading h2{font-size:32px}.storefront .discover-all{font-size:12px}.storefront .discover-next{width:37px;height:37px}.storefront .potato-backprint{font-size:72px}}
+
+/* Menu filters: compact editorial type tiles, no food photography or pictograms. */
+.storefront .menu .categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:4px 0 17px;margin:0 0 27px;background:transparent;overflow:visible;border-bottom:1px solid #ffffff12}
+.storefront .menu .category,.storefront .menu .category.active{--cat:#ff8b49;--cat-fill:#f27832;--cat-ink:#261209;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;isolation:isolate;overflow:hidden;text-align:left;white-space:normal;min-width:0;max-width:none;min-height:132px;padding:12px 12px 11px;gap:0;border:1px solid #ffffff16;border-radius:12px 12px 18px 12px;background:linear-gradient(145deg,#29221d,#191512);color:#fff3e7;box-shadow:0 4px 0 #090807;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.storefront .menu .category-0{--cat:#f5d6a5;--cat-fill:#f1ddbd;--cat-ink:#24170d}
+.storefront .menu .category-1{--cat:#ff914d;--cat-fill:#ff803c;--cat-ink:#291209}
+.storefront .menu .category-2{--cat:#ff8071;--cat-fill:#b73225;--cat-ink:#fff5e8}
+.storefront .menu .category-3{--cat:#e7ad89;--cat-fill:#9c4a31;--cat-ink:#fff5e8}
+.storefront .menu .category-4{--cat:#c3ca8b;--cat-fill:#c3ca8b;--cat-ink:#232813}
+.storefront .menu .category-5{--cat:#efc572;--cat-fill:#efc572;--cat-ink:#2a1c0d}
+.storefront .menu .category::before{content:'';position:absolute;inset:auto -12% 13% 41%;height:34%;z-index:-1;background:var(--cat);opacity:.11;transform:rotate(-14deg);clip-path:polygon(0 11%,97% 0,92% 21%,100% 27%,91% 47%,96% 59%,82% 71%,90% 87%,4% 100%,10% 70%,0 61%,8% 38%);transition:opacity .2s,transform .28s}
+.storefront .menu .category::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--cat);opacity:.85}
+.storefront .menu .category .cat-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:12px;line-height:1}
+.storefront .menu .category .cat-index{font:600 11px/1 Outfit,sans-serif;letter-spacing:.1em;color:var(--cat)}
+.storefront .menu .category .cat-count{font:500 9px/1.2 'Plus Jakarta Sans',sans-serif;color:#c5b7aa;white-space:nowrap}
+.storefront .menu .category .cat-label{font:600 9px/1.2 'Plus Jakarta Sans',sans-serif;text-transform:uppercase;letter-spacing:.075em;color:var(--cat);margin-bottom:5px}
+.storefront .menu .category .cat-title{display:block;font:700 clamp(19px,1.9vw,28px)/.98 Outfit,sans-serif;letter-spacing:-.04em;min-height:2em;overflow-wrap:normal}
+.storefront .menu .category .cat-bottom{display:flex;align-items:end;justify-content:space-between;gap:3px;margin-top:8px;min-height:25px}
+.storefront .menu .category .cat-note{font:500 10px/1.35 'Plus Jakarta Sans',sans-serif;color:#b9ab9e}
+.storefront .menu .category .cat-arrow{display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid #ffffff27;border-radius:50%;color:var(--cat);transition:transform .2s,background .2s}
+.storefront .menu .category .cat-arrow svg{width:15px;height:15px}
+.storefront .menu .category.active{background:var(--cat-fill);color:var(--cat-ink);border-color:var(--cat-fill);box-shadow:0 4px 0 #090807,0 6px 18px #0005}
+.storefront .menu .category.active::before{background:var(--cat-ink);opacity:.10;transform:rotate(-14deg) translateX(-8px)}
+.storefront .menu .category.active::after{background:var(--cat-ink);opacity:.24}
+.storefront .menu .category.active :is(.cat-label,.cat-index,.cat-count,.cat-note){color:inherit;opacity:.82}
+.storefront .menu .category.active .cat-arrow{background:var(--cat-ink);border-color:var(--cat-ink);color:var(--cat-fill)}
+@media(hover:hover) and (pointer:fine){.storefront .menu .category:hover{transform:translateY(-3px);border-color:var(--cat);box-shadow:0 7px 0 #090807,0 11px 20px #0005}.storefront .menu .category:hover::before{opacity:.22;transform:rotate(-14deg) translateX(-8px)}.storefront .menu .category:hover .cat-arrow{transform:translateX(2px)}}
+@media(max-width:1050px){.storefront .menu .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.storefront .menu .category,.storefront .menu .category.active{min-height:110px;padding:12px 14px}.storefront .menu .category .cat-title{font-size:clamp(23px,3vw,30px);min-height:0}.storefront .menu .category .cat-top{margin-bottom:9px}}
+@media(max-width:520px){.storefront .menu .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:14px;margin-bottom:22px}.storefront .menu .category,.storefront .menu .category.active{min-height:105px;padding:10px;border-radius:10px 10px 15px 10px}.storefront .menu .category .cat-title{font-size:clamp(20px,5.6vw,26px)}.storefront .menu .category .cat-label{font-size:8px}.storefront .menu .category .cat-note{font-size:9px}.storefront .menu .category .cat-count{font-size:8px}.storefront .menu .category .cat-arrow{width:23px;height:23px}}
