@@ -364,7 +364,12 @@ const el = id => document.getElementById(id);
 const euro = cents => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const findItem = id => menu.find(m => m.id === id);
-const safeImage = src => /^[\w./-]+$|^https:\/\//.test(src || '') ? src : '';
+const safeImage = src => {
+  if (typeof src !== 'string' || !src) return '';
+  if (/^https:\/\//i.test(src)) return src;
+  if (!/^[\w./ ,()-]+$/.test(src) || src.startsWith('/') || src.split('/').includes('..')) return '';
+  return src.split('/').map(encodeURIComponent).join('/');
+};
 const productPhotos = p => {
   if (p.id === 'meal-ribsaus' || (p.category === 'Meal Deals' && /ribs.*(?:sausage|worst)/i.test(p.name))) {
     return [{src:'IMG_1881.JPG',alt:'BBQ ribs'},{src:'IMG_1930.jpg',alt:'BBQ worst'}];
