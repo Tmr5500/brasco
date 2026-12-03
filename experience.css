@@ -302,3 +302,18 @@
 .storefront .ribbon-motion svg{width:16px;height:16px}
 @media(max-width:520px){.storefront .hero-meta{gap:11px;margin-bottom:17px}.storefront .hero-meta .fire-sign{padding:10px 13px 11px 10px;gap:9px;border-radius:16px 19px 14px 17px}.fire-sign-mark{width:39px;height:43px}.fire-sign-mark svg{width:30px;height:36px}.fire-sign-kicker{font-size:8px}.storefront .hero-meta .fire-sign [data-status-text]{font-size:26px}.storefront .hero-meta .fire-sign [data-status-detail],.fire-sign-hours{font-size:10px}.storefront .brand-ribbon{min-height:50px}.storefront .ribbon-track>div{gap:18px;padding:14px 9px}.storefront .ribbon-track span{font-size:20px}.storefront .ribbon-track .ribbon-spark{font-size:18px}.ribbon-flame{width:13px;height:17px}}
 @media(prefers-reduced-motion:reduce){.fire-sign-mark svg{animation:none!important}}
+
+/* Refined Brasco wordmark ribbon: matte paper, red type, no decorative icons. */
+.storefront .brand-ribbon{background:#f5e6cf;color:#a52c22;min-height:0;box-shadow:none;border:0;isolation:isolate}
+.storefront .brand-ribbon::before,.storefront .brand-ribbon::after,.storefront .ribbon-window::after{display:none;content:none}
+.storefront .ribbon-window{min-width:0;overflow:hidden}
+.storefront .ribbon-track{animation-duration:46s;align-items:center}
+.storefront .ribbon-track>div{box-sizing:border-box;min-width:100vw;flex:none;justify-content:space-around;gap:clamp(24px,3.8vw,60px);padding:15px clamp(14px,1.9vw,30px);white-space:nowrap}
+.storefront .ribbon-track .ribbon-phrase{font-family:Outfit,sans-serif;font-size:clamp(17px,1.8vw,25px);font-weight:650;letter-spacing:-.03em;line-height:1.15;color:#a52c22;white-space:nowrap}
+.storefront .ribbon-track .ribbon-emphasis{font-style:italic;font-weight:650;color:#a52c22}
+.storefront .ribbon-track .ribbon-separator{flex:none;width:24px;height:2px;background:#a52c22;opacity:.5;border-radius:100% 30% 100% 30%;transform:rotate(-7deg)}
+.storefront .ribbon-motion{width:37px;border:0;background:#f5e6cf;color:#a52c22;opacity:.7;transition:opacity .2s,background .2s}
+.storefront .ribbon-motion:hover,.storefront .ribbon-motion:focus-visible{opacity:1;background:#ead4b5}
+.storefront .ribbon-motion svg{width:15px;height:15px}
+@media(max-width:520px){.storefront .ribbon-track{animation-duration:34s}.storefront .ribbon-track>div{gap:26px;padding:12px 13px}.storefront .ribbon-track .ribbon-phrase{font-size:18px}.storefront .ribbon-track .ribbon-separator{width:17px}.storefront .ribbon-motion{width:30px}}
+@media(prefers-reduced-motion:reduce){.storefront .ribbon-track{animation:none!important}}
