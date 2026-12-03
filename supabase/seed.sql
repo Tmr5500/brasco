@@ -1,7 +1,7 @@
 -- Brasco-menu volgens de vier aangeleverde menuschermen. Voer eenmaal uit op een lege menutabel.
 insert into public.menu_items (name, category, price_cents, description, image, has_flavours, sort) values
   ('Kippen bout', 'Meal Deals', 1250, 'Incl. 1 side & 2 saus.', 'IMG_1895.jpg', true, 10),
-  ('Halve kip', 'Meal Deals', 1350, 'Incl. 1 side & 2 saus.', '', true, 20),
+  ('Halve kip', 'Meal Deals', 1350, 'Incl. 1 side & 2 saus.', 'IMG_1890.JPG', true, 20),
   ('Filet strips', 'Meal Deals', 1350, '5 strips, incl. 1 side & 2 saus.', 'IMG_1915.jpg', true, 30),
   ('Wings', 'Meal Deals', 1250, '6 wings, incl. 1 side & 2 saus.', 'IMG_1906.jpg', true, 40),
   ('BBQ spare ribs', 'Meal Deals', 1500, 'Incl. 1 side & 2 saus.', 'IMG_1881.JPG', false, 50),
