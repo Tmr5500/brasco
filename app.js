@@ -349,7 +349,7 @@ const demoMenu = [
     0,
     "Create your own"
   ]
-].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:({"side-3":"IMG_1872.JPG","meal-ribs":"IMG_1881.JPG","loose-ribs":"IMG_1881.JPG","share-whole":"IMG_1890.JPG","loose-whole":"IMG_1890.JPG","meal-bout":"IMG_1895.jpg","loose-bout":"IMG_1895.jpg","meal-wings":"IMG_1906.jpg","loose-wings":"IMG_1906.jpg","loose-sausage":"IMG_1930.jpg","meal-strips":"IMG_1915.jpg","loose-strips":"IMG_1915.jpg","meal-half":"IMG_1890.JPG","side-0":"brasco-fries.jpg","side-2":"brasco-coleslaw.jpg","side-4":"brasco-peri-rice.jpg"})[id]||''}));
+].map(([id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group])=>({id,name,category,price_cents,description,has_flavours,side_count,sauce_count,group,image:({"side-3":"IMG_1872.JPG","meal-ribs":"IMG_1881.JPG","loose-ribs":"IMG_1881.JPG","share-whole":"IMG_1890.JPG","loose-whole":"IMG_1890.JPG","meal-bout":"IMG_1895.jpg","loose-bout":"IMG_1895.jpg","meal-wings":"IMG_1906.jpg","loose-wings":"IMG_1906.jpg","loose-sausage":"IMG_1930.jpg","meal-strips":"IMG_1915.jpg","loose-strips":"IMG_1915.jpg","meal-half":"IMG_1890.JPG","side-0":"ChatGPT-afbeelding 3 dec 2026, 17_40_34.png","side-2":"brasco-coleslaw.jpg","side-4":"Gouden peri rijst in zwarte kom.png"})[id]||''}));
 const menuSpec=(p)=>demoMenu.find(m=>m.name===p.name&&m.category===p.category)||{};
 
 let menu = [];
